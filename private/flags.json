@@ -1,0 +1,185 @@
+{
+  "format": "DFCTF{%s}",
+  "flags": {
+    "1": {
+      "num": 1,
+      "key": "meta_morph",
+      "title": "Meta Morph",
+      "level": "Easy",
+      "points": 100,
+      "folder": "01_easy_meta_morph",
+      "flag": "DFCTF{m3t4d4t4_n3v3r_l13s_98d48bc0}"
+    },
+    "2": {
+      "num": 2,
+      "key": "broken_header",
+      "title": "Broken Header",
+      "level": "Easy",
+      "points": 100,
+      "folder": "02_easy_broken_header",
+      "flag": "DFCTF{m4g1c_byt3s_m4tt3r_c7f630d9}"
+    },
+    "3": {
+      "num": 3,
+      "key": "strings_attached",
+      "title": "Strings Attached",
+      "level": "Easy",
+      "points": 100,
+      "folder": "03_easy_strings_attached",
+      "flag": "DFCTF{w1d3_str1ngs_h1d3_9ae0386c}"
+    },
+    "4": {
+      "num": 4,
+      "key": "log_hunter",
+      "title": "Log Hunter",
+      "level": "Easy",
+      "points": 150,
+      "folder": "04_easy_log_hunter",
+      "flag": "DFCTF{l0gs_d0nt_f0rg3t_605d15e9}"
+    },
+    "5": {
+      "num": 5,
+      "key": "matryoshka",
+      "title": "Matryoshka",
+      "level": "Easy",
+      "points": 150,
+      "folder": "05_easy_matryoshka",
+      "flag": "DFCTF{d0lls_1n51d3_d0lls_43efc757}"
+    },
+    "6": {
+      "num": 6,
+      "key": "http_export",
+      "title": "Leaky Download",
+      "level": "Medium",
+      "points": 200,
+      "folder": "06_medium_http_export",
+      "flag": "DFCTF{h77p_0bj3cts_l34k_da570ea0}"
+    },
+    "7": {
+      "num": 7,
+      "key": "dns_tunnel",
+      "title": "Tunnel Vision",
+      "level": "Medium",
+      "points": 250,
+      "folder": "07_medium_dns_tunnel",
+      "flag": "DFCTF{dn5_3xf1l_15_r34l_ae56cc8f}"
+    },
+    "8": {
+      "num": 8,
+      "key": "least_significant",
+      "title": "Least Significant",
+      "level": "Medium",
+      "points": 250,
+      "folder": "08_medium_least_significant",
+      "flag": "DFCTF{l5b_st3g0_m4st3r_fa5b5df8}"
+    },
+    "9": {
+      "num": 9,
+      "key": "history_lesson",
+      "title": "History Lesson",
+      "level": "Medium",
+      "points": 200,
+      "folder": "09_medium_history_lesson",
+      "flag": "DFCTF{br0ws3r_n3v3r_f0rg3ts_b40a91f7}"
+    },
+    "10": {
+      "num": 10,
+      "key": "sound_of_flag",
+      "title": "The Sound of Secrets",
+      "level": "Medium",
+      "points": 300,
+      "folder": "10_medium_sound_of_flag",
+      "flag": "DFCTF{s33_th3_s0und_2ab14907}"
+    },
+    "11": {
+      "num": 11,
+      "key": "deleted_memories",
+      "title": "Deleted Memories",
+      "level": "Hard",
+      "points": 350,
+      "folder": "11_hard_deleted_memories",
+      "flag": "DFCTF{sl4ck_4nd_d3l3t3d_a499e9ee}"
+    },
+    "12": {
+      "num": 12,
+      "key": "keylogger",
+      "title": "Ghost Typist",
+      "level": "Hard",
+      "points": 400,
+      "folder": "12_hard_keylogger",
+      "flag": "DFCTF{k3yb04rd_gh05t_45686dac}"
+    },
+    "13": {
+      "num": 13,
+      "key": "cropped",
+      "title": "Cropped Out",
+      "level": "Hard",
+      "points": 350,
+      "folder": "13_hard_cropped",
+      "flag": "DFCTF{crc_d0nt_l13_8f8eefc8}"
+    },
+    "14": {
+      "num": 14,
+      "key": "git_gud",
+      "title": "Git Gud",
+      "level": "Hard",
+      "points": 400,
+      "folder": "14_hard_git_gud",
+      "flag": "DFCTF{d4ngl1ng_c0mm1ts_1f22b324}"
+    },
+    "15": {
+      "num": 15,
+      "key": "xor_twins",
+      "title": "Twin Noise",
+      "level": "Hard",
+      "points": 350,
+      "folder": "15_hard_xor_twins",
+      "flag": "DFCTF{x0r_th3_tw1ns_80dae33c}"
+    },
+    "16": {
+      "num": 16,
+      "key": "known_plaintext",
+      "title": "Locked Vault",
+      "level": "Insane",
+      "points": 500,
+      "folder": "16_insane_known_plaintext",
+      "flag": "DFCTF{kn0wn_pl41nt3xt_w1ns_1b1af541}"
+    },
+    "17": {
+      "num": 17,
+      "key": "mouse_artist",
+      "title": "Invisible Ink",
+      "level": "Insane",
+      "points": 500,
+      "folder": "17_insane_mouse_artist",
+      "flag": "DFCTF{m0us3_d00dl3s_78518552}"
+    },
+    "18": {
+      "num": 18,
+      "key": "icmp_smuggler",
+      "title": "Ping of Secrets",
+      "level": "Insane",
+      "points": 500,
+      "folder": "18_insane_icmp_smuggler",
+      "flag": "DFCTF{1cmp_t0ld_m3_ed35ad84}"
+    },
+    "19": {
+      "num": 19,
+      "key": "chain_reaction",
+      "title": "Chain Reaction",
+      "level": "Insane",
+      "points": 500,
+      "folder": "19_insane_chain_reaction",
+      "flag": "DFCTF{thr33_st4g3s_d33p_f4f05c1c}"
+    },
+    "20": {
+      "num": 20,
+      "key": "shattered",
+      "title": "Shattered",
+      "level": "Insane",
+      "points": 500,
+      "folder": "20_insane_shattered",
+      "flag": "DFCTF{f4t_c0py_s4v3s_156fbf4c}"
+    }
+  }
+}

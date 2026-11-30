@@ -1,0 +1,323 @@
+[
+  {
+    "num": 1,
+    "name": "Meta Morph",
+    "category": "Forensics",
+    "difficulty": "Easy",
+    "points": 100,
+    "files": [
+      "challenges/01_easy_meta_morph/files/sunset.png"
+    ],
+    "description": "==================================================================\n [01] Meta Morph\n==================================================================\n Category   : Digital Forensics\n Difficulty : Easy\n Points     : 100\n Files      : sunset.png\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nA journalist posted this harmless holiday photo of a sunset. Our\nsource says the photographer always \"signs\" their pictures with a\nsecret before sharing them. The pixels look innocent... but a\nphoto is more than just pixels.\n",
+    "hints": [
+      "Images carry information *about* themselves.",
+      "Look at the metadata fields - one of them is not human readable.",
+      "The \"Comment\" field is Base64 encoded."
+    ]
+  },
+  {
+    "num": 2,
+    "name": "Broken Header",
+    "category": "Forensics",
+    "difficulty": "Easy",
+    "points": 100,
+    "files": [
+      "challenges/02_easy_broken_header/files/recovered.bin"
+    ],
+    "description": "==================================================================\n [02] Broken Header\n==================================================================\n Category   : Digital Forensics\n Difficulty : Easy\n Points     : 100\n Files      : recovered.bin\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nOur data-recovery tool pulled this file off a damaged SD card. The\ntool could not tell what kind of file it is and every image viewer\nrefuses to open it. The technician thinks only the very first\nbytes were damaged. Can you repair it?\n",
+    "hints": [
+      "Every file format starts with a \"magic\" signature.",
+      "Look at the ASCII visible near offset 0x0C. Which format uses that chunk name?",
+      "A PNG must begin with 89 50 4E 47 0D 0A 1A 0A."
+    ]
+  },
+  {
+    "num": 3,
+    "name": "Strings Attached",
+    "category": "Forensics",
+    "difficulty": "Easy",
+    "points": 100,
+    "files": [
+      "challenges/03_easy_strings_attached/files/firmware.bin"
+    ],
+    "description": "==================================================================\n [03] Strings Attached\n==================================================================\n Category   : Digital Forensics\n Difficulty : Easy\n Points     : 100\n Files      : firmware.bin\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nWe dumped the flash of a smart door-lock. The vendor's support\nteam says the device activation key is stored inside the firmware.\nRunning `strings` gives a couple of things that look like flags,\nbut the lock rejects all of them. The firmware was written by a\nWindows developer.\n",
+    "hints": [
+      "The obvious flags are decoys.",
+      "Windows software loves UTF-16 little-endian (\"wide\") strings.",
+      "strings has an encoding option: -e l"
+    ]
+  },
+  {
+    "num": 4,
+    "name": "Log Hunter",
+    "category": "Forensics",
+    "difficulty": "Easy",
+    "points": 150,
+    "files": [
+      "challenges/04_easy_log_hunter/files/access.log"
+    ],
+    "description": "==================================================================\n [04] Log Hunter\n==================================================================\n Category   : Digital Forensics\n Difficulty : Easy\n Points     : 150\n Files      : access.log\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nThe marketing web server of ACME Corp was defaced last night. The\nadmins grabbed the Apache access log before restoring the box.\nFind the attacker, figure out how they got code execution, and\nrecover the secret they wrote to disk.\n",
+    "hints": [
+      "One IP generates a huge amount of 404 errors.",
+      "After the scan, the attacker found an upload folder and a web shell.",
+      "The \"cmd\" parameter is URL-encoded - decode it."
+    ]
+  },
+  {
+    "num": 5,
+    "name": "Matryoshka",
+    "category": "Forensics",
+    "difficulty": "Easy",
+    "points": 150,
+    "files": [
+      "challenges/05_easy_matryoshka/files/matryoshka.bin"
+    ],
+    "description": "==================================================================\n [05] Matryoshka\n==================================================================\n Category   : Digital Forensics\n Difficulty : Easy\n Points     : 150\n Files      : matryoshka.bin\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nA suspect was caught sending this single file to a contact. It\nlooks like an archive, but every time you open it you just find\nanother one inside. Keep digging until you reach the smallest\ndoll.\n",
+    "hints": [
+      "The extension never tells the truth - ask `file` what each layer is.",
+      "Layers are zip, tar, gzip, bzip2 and xz mixed randomly.",
+      "Write a small loop: detect type -> extract -> repeat."
+    ]
+  },
+  {
+    "num": 6,
+    "name": "Leaky Download",
+    "category": "Forensics",
+    "difficulty": "Medium",
+    "points": 200,
+    "files": [
+      "challenges/06_medium_http_export/files/traffic.pcap"
+    ],
+    "description": "==================================================================\n [06] Leaky Download\n==================================================================\n Category   : Digital Forensics\n Difficulty : Medium\n Points     : 200\n Files      : traffic.pcap\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nAn employee at ACME downloaded a confidential board document from\nthe internal file portal. The network team captured the session.\nThe document itself was protected with a password - but users are\nlazy and reuse passwords everywhere. Recover the board notes.\n",
+    "hints": [
+      "HTTP is clear-text: files sent over it can be exported directly from the capture.",
+      "Wireshark: File -> Export Objects -> HTTP.",
+      "The archive password is the same as the one the user typed into the portal login (POST)."
+    ]
+  },
+  {
+    "num": 7,
+    "name": "Tunnel Vision",
+    "category": "Forensics",
+    "difficulty": "Medium",
+    "points": 250,
+    "files": [
+      "challenges/07_medium_dns_tunnel/files/dns.pcap"
+    ],
+    "description": "==================================================================\n [07] Tunnel Vision\n==================================================================\n Category   : Digital Forensics\n Difficulty : Medium\n Points     : 250\n Files      : dns.pcap\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nThe firewall of a small company blocks all outbound traffic except\nDNS. Still, the SOC is convinced that data left the file server\nFS01 last night. Here is a capture of the DNS traffic. Find out\nwhat was stolen.\n",
+    "hints": [
+      "Normal DNS lookups do not have long random looking sub-domains.",
+      "Each suspicious query carries a sequence number and a data chunk. Some chunks were sent twice.",
+      "The chunk alphabet is a-z and 2-7: that is Base32 (uppercase it and add \"=\" padding)."
+    ]
+  },
+  {
+    "num": 8,
+    "name": "Least Significant",
+    "category": "Forensics",
+    "difficulty": "Medium",
+    "points": 250,
+    "files": [
+      "challenges/08_medium_least_significant/files/aurora.png"
+    ],
+    "description": "==================================================================\n [08] Least Significant\n==================================================================\n Category   : Digital Forensics\n Difficulty : Medium\n Points     : 250\n Files      : aurora.png\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nA spy forum shares only pretty wallpapers. Our analysts believe\nthe members hide short messages inside the pictures, in a way that\ndoes not visibly change a single pixel. Extract the hidden message\nfrom this aurora wallpaper.\n",
+    "hints": [
+      "The message is in the least significant bits of the pixels.",
+      "Channels R, G, B - bit 0 - row by row (xy order), MSB first.",
+      "Try: zsteg aurora.png"
+    ]
+  },
+  {
+    "num": 9,
+    "name": "History Lesson",
+    "category": "Forensics",
+    "difficulty": "Medium",
+    "points": 200,
+    "files": [
+      "challenges/09_medium_history_lesson/files/History"
+    ],
+    "description": "==================================================================\n [09] History Lesson\n==================================================================\n Category   : Digital Forensics\n Difficulty : Medium\n Points     : 200\n Files      : History\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nWe seized the laptop of D. Morgan, suspected of leaking source\ncode. Morgan cleared the screen but not the browser profile. This\nis the Chrome \"History\" database. Our informant says Morgan\nassembled a key in THREE parts: one was pasted online, one was\nsearched for, and one is hidden in a download. Rebuild the key\n(part1 + part2 + part3).\n",
+    "hints": [
+      "It is an SQLite database. Interesting tables: urls, keyword_search_terms, downloads.",
+      "Part 1 is Base64 in a paste URL, part 2 is Hex in a search term.",
+      "Part 3 is ROT13 inside a download file name."
+    ]
+  },
+  {
+    "num": 10,
+    "name": "The Sound of Secrets",
+    "category": "Forensics",
+    "difficulty": "Medium",
+    "points": 300,
+    "files": [
+      "challenges/10_medium_sound_of_flag/files/transmission.wav"
+    ],
+    "description": "==================================================================\n [10] The Sound of Secrets\n==================================================================\n Category   : Digital Forensics\n Difficulty : Medium\n Points     : 300\n Files      : transmission.wav\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nA pirate radio station interrupted its music for ten seconds and\nbroadcast this weird screeching noise. Ham radio operators say it\n\"looks\" much better than it sounds.\n",
+    "hints": [
+      "Don't listen to it - look at it.",
+      "Plot frequency against time.",
+      "Spectrogram view, frequency range ~5-9.5 kHz."
+    ]
+  },
+  {
+    "num": 11,
+    "name": "Deleted Memories",
+    "category": "Forensics",
+    "difficulty": "Hard",
+    "points": 350,
+    "files": [
+      "challenges/11_hard_deleted_memories/files/usb_stick.img"
+    ],
+    "description": "==================================================================\n [11] Deleted Memories\n==================================================================\n Category   : Digital Forensics\n Difficulty : Hard\n Points     : 350\n Files      : usb_stick.img\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nA USB stick was found next to a suspect's laptop. They swear it\nonly contains a shopping list. Our lab made a raw image of the\nstick.\n\nThe informant says the flag was split in two halves: the first\nhalf is in a picture the suspect deleted, the second half is\nhidden in a place that the file system does not show - even for\nfiles that still exist.\n",
+    "hints": [
+      "It is a FAT12 floppy-sized image. Deleted directory entries start with 0xE5.",
+      "`fls usb_stick.img` marks deleted files with a *. `icat` can recover them.",
+      "File slack = the unused bytes between the end of a file and the end of its last cluster. Check TODO.TXT."
+    ]
+  },
+  {
+    "num": 12,
+    "name": "Ghost Typist",
+    "category": "Forensics",
+    "difficulty": "Hard",
+    "points": 400,
+    "files": [
+      "challenges/12_hard_keylogger/files/keyboard.pcap"
+    ],
+    "description": "==================================================================\n [12] Ghost Typist\n==================================================================\n Category   : Digital Forensics\n Difficulty : Hard\n Points     : 400\n Files      : keyboard.pcap\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nA hardware implant was found between a sysadmin's keyboard and\ntheir workstation. It recorded raw USB traffic. Recover what the\nadmin typed - mind the typos, the admin is a fast but sloppy\ntypist.\n",
+    "hints": [
+      "This is a USB capture (usbmon). Keyboards send 8-byte HID reports.",
+      "Byte 0 = modifiers (0x02/0x20 = Shift), byte 2 = key usage ID (0x04 = \"a\").",
+      "Usage ID 0x2A is Backspace - apply it, don't ignore it."
+    ]
+  },
+  {
+    "num": 13,
+    "name": "Cropped Out",
+    "category": "Forensics",
+    "difficulty": "Hard",
+    "points": 350,
+    "files": [
+      "challenges/13_hard_cropped/files/screenshot.png"
+    ],
+    "description": "==================================================================\n [13] Cropped Out\n==================================================================\n Category   : Digital Forensics\n Difficulty : Hard\n Points     : 350\n Files      : screenshot.png\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nAn insider shared a screenshot of their terminal to prove that\n\"there is nothing to see here\". The image looks perfectly fine,\nyet the file is suspiciously large for what it shows, and one PNG\nvalidator complains about it.\n",
+    "hints": [
+      "pngcheck reports a CRC error in IHDR - the header was edited after the CRC was computed.",
+      "The CRC was calculated over the ORIGINAL width/height.",
+      "Brute force height (and width) until crc32(b\"IHDR\"+data) matches, then patch it."
+    ]
+  },
+  {
+    "num": 14,
+    "name": "Git Gud",
+    "category": "Forensics",
+    "difficulty": "Hard",
+    "points": 400,
+    "files": [
+      "challenges/14_hard_git_gud/files/weather-api.tar.gz"
+    ],
+    "description": "==================================================================\n [14] Git Gud\n==================================================================\n Category   : Digital Forensics\n Difficulty : Hard\n Points     : 400\n Files      : weather-api.tar.gz\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nA developer accidentally committed the production API token,\npanicked and rewrote history with `git reset --hard`. They even\ncleaned the reflog. \"It's gone forever\", they said. Prove them\nwrong. (Beware: a token you see in `git log -p` was revoked long\nago.)\n",
+    "hints": [
+      "Resetting a branch does not delete objects; they just become unreachable.",
+      "git fsck --lost-found (or --unreachable --no-reflogs) lists dangling commits/blobs.",
+      "Look at a dangling .env file - the token is Base64 encoded."
+    ]
+  },
+  {
+    "num": 15,
+    "name": "Twin Noise",
+    "category": "Forensics",
+    "difficulty": "Hard",
+    "points": 350,
+    "files": [
+      "challenges/15_hard_xor_twins/files/frame_a.png",
+      "challenges/15_hard_xor_twins/files/frame_b.png"
+    ],
+    "description": "==================================================================\n [15] Twin Noise\n==================================================================\n Category   : Digital Forensics\n Difficulty : Hard\n Points     : 350\n Files      : frame_a.png, frame_b.png\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nA satellite downlink delivered two frames a few milliseconds\napart. Each frame on its own is pure static. The ground station\nengineer remembers that the protocol \"mixes\" the image with a one-\ntime pad and sends the pad separately.\n",
+    "hints": [
+      "A one-time pad is applied with a very simple bitwise operation.",
+      "Combine the two frames pixel by pixel with XOR.",
+      "Pillow: ImageChops.logical_xor needs mode \"1\"; use numpy np.bitwise_xor on mode \"L\" arrays."
+    ]
+  },
+  {
+    "num": 16,
+    "name": "Locked Vault",
+    "category": "Forensics",
+    "difficulty": "Insane",
+    "points": 500,
+    "files": [
+      "challenges/16_insane_known_plaintext/files/secure_backup.zip"
+    ],
+    "description": "==================================================================\n [16] Locked Vault\n==================================================================\n Category   : Digital Forensics\n Difficulty : Insane\n Points     : 500\n Files      : secure_backup.zip\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nThe IT department protects backups with a 24 character random\npassword from a password manager. Nobody remembers it and brute\nforce is hopeless. Luckily the backup tool always stores the\ncompany logo inside every archive, uncompressed, as a watermark.\nRecover flag.txt.\n",
+    "hints": [
+      "The archive uses legacy ZipCrypto encryption, which is cryptographically broken.",
+      "company_logo.png is STORED (not compressed): its first 16 bytes are the standard PNG header.",
+      "bkcrack -C secure_backup.zip -c company_logo.png -p png_header.bin   (header = 89504E470D0A1A0A0000000D49484452)"
+    ]
+  },
+  {
+    "num": 17,
+    "name": "Invisible Ink",
+    "category": "Forensics",
+    "difficulty": "Insane",
+    "points": 500,
+    "files": [
+      "challenges/17_insane_mouse_artist/files/mouse.pcap"
+    ],
+    "description": "==================================================================\n [17] Invisible Ink\n==================================================================\n Category   : Digital Forensics\n Difficulty : Insane\n Points     : 500\n Files      : mouse.pcap\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nDuring a remote-support session the attacker \"drew\" something in a\npaint program to show the password to an accomplice watching the\nscreen. All we have is the USB capture from the mouse. Redraw the\npicture. The accomplice was told to ignore everything drawn with\nthe right mouse button.\n",
+    "hints": [
+      "Mouse HID reports: byte0 = buttons, byte1 = dX, byte2 = dY (signed 8-bit, relative!).",
+      "Accumulate dX/dY to get absolute positions; only plot points where the LEFT button (bit 0) is down.",
+      "Screen Y grows downwards - invert the Y axis when plotting."
+    ]
+  },
+  {
+    "num": 18,
+    "name": "Ping of Secrets",
+    "category": "Forensics",
+    "difficulty": "Insane",
+    "points": 500,
+    "files": [
+      "challenges/18_insane_icmp_smuggler/files/network.pcap"
+    ],
+    "description": "==================================================================\n [18] Ping of Secrets\n==================================================================\n Category   : Digital Forensics\n Difficulty : Insane\n Points     : 500\n Files      : network.pcap\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nOnly ICMP is allowed out of the R&D segment. The IDS flagged one\nworkstation that \"pings\" an unknown host with unusually random\npayloads. The insider was smart: the data is encrypted, sent out\nof order and some packets were re-sent. Rebuild what was stolen.\n",
+    "hints": [
+      "Compare the payload of normal Linux pings with the ones going to 198.51.100.77.",
+      "Use only echo REQUESTS, sort them by ICMP sequence number and remove duplicates.",
+      "The file is a PNG XORed with a repeating 4-byte key: known plaintext 89 50 4E 47 gives the key."
+    ]
+  },
+  {
+    "num": 19,
+    "name": "Chain Reaction",
+    "category": "Forensics",
+    "difficulty": "Insane",
+    "points": 500,
+    "files": [
+      "challenges/19_insane_chain_reaction/files/evidence.img"
+    ],
+    "description": "==================================================================\n [19] Chain Reaction\n==================================================================\n Category   : Digital Forensics\n Difficulty : Insane\n Points     : 500\n Files      : evidence.img\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nAn insider's USB drive. Analysts already found a network capture\non it, but called it \"useless FTP noise\". Trust nothing, recover\neverything, and follow the chain all the way to the end. Every\nstage gives you what you need for the next one.\n",
+    "hints": [
+      "Stage 1: one file on the image was deleted - recover it.",
+      "Stage 2: FTP sends passwords in clear text. Insiders reuse passwords.",
+      "Stage 3: \"only the blue bits know\" - look at bit plane 0 of the blue channel as an image."
+    ]
+  },
+  {
+    "num": 20,
+    "name": "Shattered",
+    "category": "Forensics",
+    "difficulty": "Insane",
+    "points": 500,
+    "files": [
+      "challenges/20_insane_shattered/files/shattered.img"
+    ],
+    "description": "==================================================================\n [20] Shattered\n==================================================================\n Category   : Digital Forensics\n Difficulty : Insane\n Points     : 500\n Files      : shattered.img\n Flag format: DFCTF{...}\n\nDESCRIPTION\n-----------\nThe suspect deleted a single picture from this floppy image and\nthen kept copying files around. Our carving tools only produce\nbroken garbage, and undelete tools give a corrupted image. The\nfile system keeps more than one copy of some things... maybe the\ndeletion was not as thorough as the suspect thought.\n",
+    "hints": [
+      "The deleted picture is FRAGMENTED, so \"assume contiguous\" recovery (icat/photorec) fails.",
+      "FAT12 stores two File Allocation Tables. Compare sectors 1-9 with sectors 10-18.",
+      "Take the start cluster from the deleted directory entry, then follow the chain in FAT #2."
+    ]
+  }
+]
