@@ -1,0 +1,15 @@
+==================================================================
+ [06] Leaky Download
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Medium
+ Points     : 200
+ Files      : traffic.pcap
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+An employee at ACME downloaded a confidential board document from
+the internal file portal. The network team captured the session.
+The document itself was protected with a password - but users are
+lazy and reuse passwords everywhere. Recover the board notes.

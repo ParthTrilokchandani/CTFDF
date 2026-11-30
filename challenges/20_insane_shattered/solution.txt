@@ -1,0 +1,62 @@
+==================================================================
+ [20] Shattered
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Insane
+ Points     : 500
+ Files      : shattered.img
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+The suspect deleted a single picture from this floppy image and
+then kept copying files around. Our carving tools only produce
+broken garbage, and undelete tools give a corrupted image. The
+file system keeps more than one copy of some things... maybe the
+deletion was not as thorough as the suspect thought.
+
+TOOLS REQUIRED (all open source)
+--------------------------------
+ - The Sleuth Kit (fls, istat, fsstat)
+     -> file system metadata
+ - xxd / cmp / ImHex
+     -> compare both FAT copies
+ - python3
+     -> follow the cluster chain and rebuild the file
+
+HINTS
+-----
+ Hint 1 (cost: free): The deleted picture is FRAGMENTED, so "assume contiguous" recovery (icat/photorec) fails.
+ Hint 2 (cost: 50 pts): FAT12 stores two File Allocation Tables. Compare sectors 1-9 with sectors 10-18.
+ Hint 3 (cost: 100 pts): Take the start cluster from the deleted directory entry, then follow the chain in FAT #2.
+
+STEP-BY-STEP SOLUTION
+---------------------
+1. List files:
+       $ fls shattered.img
+       r/r * 7:        _ECRET.PNG       <- deleted, start cluster 693
+   `icat shattered.img 7 > s.png` gives a broken image: the file was fragmented.
+2. FAT12 keeps two copies of the FAT (sectors 1-9 and 10-18). Compare them:
+       $ dd if=shattered.img bs=512 skip=1  count=9 2>/dev/null > fat1.bin
+       $ dd if=shattered.img bs=512 skip=10 count=9 2>/dev/null > fat2.bin
+       $ cmp -l fat1.bin fat2.bin | head
+   FAT #1 was wiped on delete, FAT #2 still holds the cluster chain.
+3. Follow the chain in FAT #2 (rebuild.py):
+
+       img = open('shattered.img', 'rb').read()
+       fat = img[10*512:19*512]
+       def nxt(n):
+           o = n * 3 // 2; v = fat[o] | fat[o+1] << 8
+           return v >> 4 if n & 1 else v & 0xFFF
+       c, out = 693, b''
+       while c < 0xFF8:
+           out += img[33*512 + (c-2)*512:][:512]
+           c = nxt(c)
+       open('secret.png', 'wb').write(out)
+
+   Chain: 693 -> 322
+4. secret.png shows:  DFCTF{f4t_c0py_s4v3s_156fbf4c}
+
+FLAG
+----
+ DFCTF{f4t_c0py_s4v3s_156fbf4c}

@@ -1,0 +1,53 @@
+==================================================================
+ [14] Git Gud
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Hard
+ Points     : 400
+ Files      : weather-api.tar.gz
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+A developer accidentally committed the production API token,
+panicked and rewrote history with `git reset --hard`. They even
+cleaned the reflog. "It's gone forever", they said. Prove them
+wrong. (Beware: a token you see in `git log -p` was revoked long
+ago.)
+
+TOOLS REQUIRED (all open source)
+--------------------------------
+ - git
+     -> git fsck / cat-file / show on unreachable objects
+ - tar
+     -> extract the repository
+ - base64
+     -> decode the token
+
+HINTS
+-----
+ Hint 1 (cost: free): Resetting a branch does not delete objects; they just become unreachable.
+ Hint 2 (cost: 40 pts): git fsck --lost-found (or --unreachable --no-reflogs) lists dangling commits/blobs.
+ Hint 3 (cost: 80 pts): Look at a dangling .env file - the token is Base64 encoded.
+
+STEP-BY-STEP SOLUTION
+---------------------
+1. Extract and inspect:
+       $ tar xzf weather-api.tar.gz && cd weather-api
+       $ git log --oneline --all
+   `git log -p` shows a DEBUG_TOKEN in "Add debug key" - that is the revoked decoy.
+2. The reset commit is not reachable from any ref and the reflog is empty, but
+   the objects still exist:
+       $ git fsck --lost-found
+       dangling commit 3f1c...
+3. Show it:
+       $ git show <dangling-commit-id>
+       +API_TOKEN=REZDVEZ7ZDRuZ2wxbmdfYzBtbTF0c18xZjIyYjMyNH0=
+   (or: git cat-file -p on the dangling blob in .git/lost-found/other/)
+4. Decode the token:
+       $ echo 'REZDVEZ7ZDRuZ2wxbmdfYzBtbTF0c18xZjIyYjMyNH0=' | base64 -d
+       DFCTF{d4ngl1ng_c0mm1ts_1f22b324}
+
+FLAG
+----
+ DFCTF{d4ngl1ng_c0mm1ts_1f22b324}

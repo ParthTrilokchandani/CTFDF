@@ -1,0 +1,15 @@
+==================================================================
+ [18] Ping of Secrets
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Insane
+ Points     : 500
+ Files      : network.pcap
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+Only ICMP is allowed out of the R&D segment. The IDS flagged one
+workstation that "pings" an unknown host with unusually random
+payloads. The insider was smart: the data is encrypted, sent out
+of order and some packets were re-sent. Rebuild what was stolen.

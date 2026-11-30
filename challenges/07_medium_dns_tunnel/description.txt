@@ -1,0 +1,15 @@
+==================================================================
+ [07] Tunnel Vision
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Medium
+ Points     : 250
+ Files      : dns.pcap
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+The firewall of a small company blocks all outbound traffic except
+DNS. Still, the SOC is convinced that data left the file server
+FS01 last night. Here is a capture of the DNS traffic. Find out
+what was stolen.

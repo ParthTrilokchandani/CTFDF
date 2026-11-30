@@ -1,0 +1,49 @@
+==================================================================
+ [07] Tunnel Vision
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Medium
+ Points     : 250
+ Files      : dns.pcap
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+The firewall of a small company blocks all outbound traffic except
+DNS. Still, the SOC is convinced that data left the file server
+FS01 last night. Here is a capture of the DNS traffic. Find out
+what was stolen.
+
+TOOLS REQUIRED (all open source)
+--------------------------------
+ - Wireshark / tshark
+     -> filter and export DNS query names
+ - sort / cut / tr
+     -> order and join the chunks
+ - base32 (coreutils) / CyberChef
+     -> decode the exfiltrated data
+
+HINTS
+-----
+ Hint 1 (cost: free): Normal DNS lookups do not have long random looking sub-domains.
+ Hint 2 (cost: 25 pts): Each suspicious query carries a sequence number and a data chunk. Some chunks were sent twice.
+ Hint 3 (cost: 50 pts): The chunk alphabet is a-z and 2-7: that is Base32 (uppercase it and add "=" padding).
+
+STEP-BY-STEP SOLUTION
+---------------------
+1. Open dns.pcap and look at the query names (Statistics -> DNS, or):
+       $ tshark -r dns.pcap -Y 'dns.flags.response==0' -T fields -e ip.src -e dns.qry.name
+   Among normal lookups, 10.10.5.17 queries names like
+       000.<30 chars of a-z2-7>.t.cl0udsync-cdn.net
+       001.<30 chars of a-z2-7>.t.cl0udsync-cdn.net  ...
+2. Extract, de-duplicate and order the chunks by their sequence number:
+       $ tshark -r dns.pcap -Y 'dns.flags.response==0 && dns.qry.name contains "t.cl0udsync-cdn.net"' \
+           -T fields -e dns.qry.name | sort -u | cut -d. -f2 | tr -d '\n' > b32.txt
+3. The alphabet [a-z2-7] means Base32. Uppercase and decode (pad with '='):
+       $ python3 -c "import base64;s=open('b32.txt').read().strip().upper();print(base64.b32decode(s+'='*(-len(s)%8)))"
+       BEGIN|host=FS01|user=svc_backup|file=keys.txt|data=DFCTF{dn5_3xf1l_15_r34l_ae56cc8f}|END
+   (CyberChef: "To Upper case" -> "From Base32")
+
+FLAG
+----
+ DFCTF{dn5_3xf1l_15_r34l_ae56cc8f}

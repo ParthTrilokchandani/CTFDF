@@ -1,0 +1,58 @@
+==================================================================
+ [13] Cropped Out
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Hard
+ Points     : 350
+ Files      : screenshot.png
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+An insider shared a screenshot of their terminal to prove that
+"there is nothing to see here". The image looks perfectly fine,
+yet the file is suspiciously large for what it shows, and one PNG
+validator complains about it.
+
+TOOLS REQUIRED (all open source)
+--------------------------------
+ - pngcheck
+     -> validate PNG chunks and CRCs
+ - python3 (zlib)
+     -> brute force the original dimensions via CRC32
+ - ImHex / hexedit
+     -> patch the IHDR chunk
+
+HINTS
+-----
+ Hint 1 (cost: free): pngcheck reports a CRC error in IHDR - the header was edited after the CRC was computed.
+ Hint 2 (cost: 35 pts): The CRC was calculated over the ORIGINAL width/height.
+ Hint 3 (cost: 70 pts): Brute force height (and width) until crc32(b"IHDR"+data) matches, then patch it.
+
+STEP-BY-STEP SOLUTION
+---------------------
+1. pngcheck shows the tampering:
+       $ pngcheck -v screenshot.png
+       chunk IHDR at offset 0x0000c, length 13
+       CRC error in chunk IHDR (computed xxxxxxxx, expected yyyyyyyy)
+2. The IHDR says 541 x 102, but the CRC was calculated for the original size.
+   Brute force it (crack_ihdr.py):
+
+       import zlib, struct
+       d = open('screenshot.png', 'rb').read()
+       crc = struct.unpack('>I', d[29:33])[0]
+       for w in range(1, 3000):
+           for h in range(1, 3000):
+               ihdr = b'IHDR' + struct.pack('>II', w, h) + d[24:29]
+               if zlib.crc32(ihdr) == crc:
+                   print('original size', w, h)
+                   open('fixed.png', 'wb').write(d[:16] + struct.pack('>II', w, h) + d[24:])
+                   raise SystemExit
+
+   -> original size 541 x 191
+3. Open fixed.png - the bottom part that was "cropped" shows:
+       DFCTF{crc_d0nt_l13_8f8eefc8}
+
+FLAG
+----
+ DFCTF{crc_d0nt_l13_8f8eefc8}

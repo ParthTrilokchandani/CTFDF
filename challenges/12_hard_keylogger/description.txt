@@ -1,0 +1,15 @@
+==================================================================
+ [12] Ghost Typist
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Hard
+ Points     : 400
+ Files      : keyboard.pcap
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+A hardware implant was found between a sysadmin's keyboard and
+their workstation. It recorded raw USB traffic. Recover what the
+admin typed - mind the typos, the admin is a fast but sloppy
+typist.

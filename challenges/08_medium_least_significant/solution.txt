@@ -1,0 +1,46 @@
+==================================================================
+ [08] Least Significant
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Medium
+ Points     : 250
+ Files      : aurora.png
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+A spy forum shares only pretty wallpapers. Our analysts believe
+the members hide short messages inside the pictures, in a way that
+does not visibly change a single pixel. Extract the hidden message
+from this aurora wallpaper.
+
+TOOLS REQUIRED (all open source)
+--------------------------------
+ - zsteg
+     -> detect LSB steganography in PNG/BMP
+ - StegOnline / CyberChef "Extract LSB"
+     -> browser based bit-plane extraction
+ - python3 + Pillow
+     -> manual extraction
+
+HINTS
+-----
+ Hint 1 (cost: free): The message is in the least significant bits of the pixels.
+ Hint 2 (cost: 25 pts): Channels R, G, B - bit 0 - row by row (xy order), MSB first.
+ Hint 3 (cost: 50 pts): Try: zsteg aurora.png
+
+STEP-BY-STEP SOLUTION
+---------------------
+1. Visual inspection, exiftool and strings show nothing.
+2. Run zsteg (gem install zsteg):
+       $ zsteg aurora.png
+       b1,rgb,lsb,xy  .. text: "Meet at dock 7 at midnight. Passphrase: DFCTF{l5b_st3g0_m4st3r_fa5b5df8}"
+3. Alternative (pure python + Pillow):
+       from PIL import Image
+       im = Image.open('aurora.png').convert('RGB')
+       bits = ''.join(str(c & 1) for px in im.getdata() for c in px)
+       print(bytes(int(bits[i:i+8], 2) for i in range(0, 8*200, 8)))
+
+FLAG
+----
+ DFCTF{l5b_st3g0_m4st3r_fa5b5df8}

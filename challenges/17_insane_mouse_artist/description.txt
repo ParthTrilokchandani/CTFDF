@@ -1,0 +1,16 @@
+==================================================================
+ [17] Invisible Ink
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Insane
+ Points     : 500
+ Files      : mouse.pcap
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+During a remote-support session the attacker "drew" something in a
+paint program to show the password to an accomplice watching the
+screen. All we have is the USB capture from the mouse. Redraw the
+picture. The accomplice was told to ignore everything drawn with
+the right mouse button.

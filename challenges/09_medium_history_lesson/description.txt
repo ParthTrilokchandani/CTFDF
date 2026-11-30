@@ -1,0 +1,17 @@
+==================================================================
+ [09] History Lesson
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Medium
+ Points     : 200
+ Files      : History
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+We seized the laptop of D. Morgan, suspected of leaking source
+code. Morgan cleared the screen but not the browser profile. This
+is the Chrome "History" database. Our informant says Morgan
+assembled a key in THREE parts: one was pasted online, one was
+searched for, and one is hidden in a download. Rebuild the key
+(part1 + part2 + part3).

@@ -1,0 +1,15 @@
+==================================================================
+ [13] Cropped Out
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Hard
+ Points     : 350
+ Files      : screenshot.png
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+An insider shared a screenshot of their terminal to prove that
+"there is nothing to see here". The image looks perfectly fine,
+yet the file is suspiciously large for what it shows, and one PNG
+validator complains about it.

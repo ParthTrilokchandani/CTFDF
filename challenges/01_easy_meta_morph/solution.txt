@@ -1,0 +1,50 @@
+==================================================================
+ [01] Meta Morph
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Easy
+ Points     : 100
+ Files      : sunset.png
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+A journalist posted this harmless holiday photo of a sunset. Our
+source says the photographer always "signs" their pictures with a
+secret before sharing them. The pixels look innocent... but a
+photo is more than just pixels.
+
+TOOLS REQUIRED (all open source)
+--------------------------------
+ - exiftool
+     -> dump all PNG metadata (tEXt chunks)
+ - strings
+     -> quickly list printable text inside the file
+ - base64 / CyberChef
+     -> decode the Base64 encoded value
+
+HINTS
+-----
+ Hint 1 (cost: free): Images carry information *about* themselves.
+ Hint 2 (cost: 10 pts): Look at the metadata fields - one of them is not human readable.
+ Hint 3 (cost: 20 pts): The "Comment" field is Base64 encoded.
+
+STEP-BY-STEP SOLUTION
+---------------------
+1. Identify the file:
+       $ file sunset.png
+       sunset.png: PNG image data, 480 x 270, 8-bit/color RGB
+2. Dump the metadata:
+       $ exiftool sunset.png
+       ...
+       Comment     : REZDVEZ7bTN0NGQ0dDRfbjN2M3JfbDEzc185OGQ0OGJjMH0=
+       ...
+   (strings sunset.png | head -20 also shows the tEXt chunks.)
+3. The Comment value is Base64. Decode it:
+       $ echo 'REZDVEZ7bTN0NGQ0dDRfbjN2M3JfbDEzc185OGQ0OGJjMH0=' | base64 -d
+       DFCTF{m3t4d4t4_n3v3r_l13s_98d48bc0}
+   CyberChef recipe: "From Base64".
+
+FLAG
+----
+ DFCTF{m3t4d4t4_n3v3r_l13s_98d48bc0}

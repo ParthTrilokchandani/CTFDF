@@ -1,0 +1,16 @@
+==================================================================
+ [14] Git Gud
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Hard
+ Points     : 400
+ Files      : weather-api.tar.gz
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+A developer accidentally committed the production API token,
+panicked and rewrote history with `git reset --hard`. They even
+cleaned the reflog. "It's gone forever", they said. Prove them
+wrong. (Beware: a token you see in `git log -p` was revoked long
+ago.)

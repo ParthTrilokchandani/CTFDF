@@ -1,0 +1,59 @@
+==================================================================
+ [05] Matryoshka
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Easy
+ Points     : 150
+ Files      : matryoshka.bin
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+A suspect was caught sending this single file to a contact. It
+looks like an archive, but every time you open it you just find
+another one inside. Keep digging until you reach the smallest
+doll.
+
+TOOLS REQUIRED (all open source)
+--------------------------------
+ - file
+     -> identify each layer
+ - 7-Zip (7z) / tar / gunzip / bunzip2 / unxz
+     -> extract every layer
+ - bash loop
+     -> automate the 40 layers
+
+HINTS
+-----
+ Hint 1 (cost: free): The extension never tells the truth - ask `file` what each layer is.
+ Hint 2 (cost: 15 pts): Layers are zip, tar, gzip, bzip2 and xz mixed randomly.
+ Hint 3 (cost: 30 pts): Write a small loop: detect type -> extract -> repeat.
+
+STEP-BY-STEP SOLUTION
+---------------------
+1. `file matryoshka.bin` reveals an archive. Inside is another archive with a
+   random name, and so on (40 layers, random mix of zip/tar/gz/bz2/xz).
+2. Automate it. Save as unwrap.sh and run it in an empty folder:
+
+       #!/usr/bin/env bash
+       f=matryoshka.bin
+       while true; do
+         t=$(file -b "$f")
+         case "$t" in
+           Zip*)   n=$(unzip -Z1 "$f"); unzip -o -q "$f"; rm "$f"; f=$n ;;
+           POSIX\ tar*) n=$(tar tf "$f"); tar xf "$f"; rm "$f"; f=$n ;;
+           gzip*)  mv "$f" x.gz;  gunzip -f x.gz;  f=x ;;
+           bzip2*) mv "$f" x.bz2; bunzip2 -f x.bz2; f=x ;;
+           XZ*)    mv "$f" x.xz;  unxz -f x.xz;    f=x ;;
+           *) cat "$f"; break ;;
+         esac
+       done
+
+   (7z x can also open every layer type if you prefer to use only 7-Zip.)
+3. The last file says:
+       You reached the smallest doll!
+       DFCTF{d0lls_1n51d3_d0lls_43efc757}
+
+FLAG
+----
+ DFCTF{d0lls_1n51d3_d0lls_43efc757}

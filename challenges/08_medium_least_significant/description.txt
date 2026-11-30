@@ -1,0 +1,15 @@
+==================================================================
+ [08] Least Significant
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Medium
+ Points     : 250
+ Files      : aurora.png
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+A spy forum shares only pretty wallpapers. Our analysts believe
+the members hide short messages inside the pictures, in a way that
+does not visibly change a single pixel. Extract the hidden message
+from this aurora wallpaper.

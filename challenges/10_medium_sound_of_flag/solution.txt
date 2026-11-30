@@ -1,0 +1,43 @@
+==================================================================
+ [10] The Sound of Secrets
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Medium
+ Points     : 300
+ Files      : transmission.wav
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+A pirate radio station interrupted its music for ten seconds and
+broadcast this weird screeching noise. Ham radio operators say it
+"looks" much better than it sounds.
+
+TOOLS REQUIRED (all open source)
+--------------------------------
+ - Sonic Visualiser
+     -> Layer -> Add Spectrogram
+ - Audacity
+     -> track menu -> Spectrogram view
+ - sox
+     -> sox transmission.wav -n spectrogram -o spec.png
+
+HINTS
+-----
+ Hint 1 (cost: free): Don't listen to it - look at it.
+ Hint 2 (cost: 30 pts): Plot frequency against time.
+ Hint 3 (cost: 60 pts): Spectrogram view, frequency range ~5-9.5 kHz.
+
+STEP-BY-STEP SOLUTION
+---------------------
+1. Listening gives only a beep and screeching.
+2. Open the file in Sonic Visualiser: Layer -> Add Spectrogram
+   (or Audacity: click the track name -> Spectrogram; set max frequency ~10 kHz)
+   or render it from the command line:
+       $ sox transmission.wav -n spectrogram -x 2000 -y 513 -o spec.png
+3. Between ~5 kHz and ~9.2 kHz the text is drawn in time/frequency:
+       DFCTF{s33_th3_s0und_2ab14907}
+
+FLAG
+----
+ DFCTF{s33_th3_s0und_2ab14907}

@@ -1,0 +1,3 @@
+ Hint 1 (cost: free): The extension never tells the truth - ask `file` what each layer is.
+ Hint 2 (cost: 15 pts): Layers are zip, tar, gzip, bzip2 and xz mixed randomly.
+ Hint 3 (cost: 30 pts): Write a small loop: detect type -> extract -> repeat.

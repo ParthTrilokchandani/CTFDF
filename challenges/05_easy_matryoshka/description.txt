@@ -1,0 +1,15 @@
+==================================================================
+ [05] Matryoshka
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Easy
+ Points     : 150
+ Files      : matryoshka.bin
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+A suspect was caught sending this single file to a contact. It
+looks like an archive, but every time you open it you just find
+another one inside. Keep digging until you reach the smallest
+doll.

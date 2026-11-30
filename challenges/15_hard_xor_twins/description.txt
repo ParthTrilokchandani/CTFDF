@@ -1,0 +1,15 @@
+==================================================================
+ [15] Twin Noise
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Hard
+ Points     : 350
+ Files      : frame_a.png, frame_b.png
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+A satellite downlink delivered two frames a few milliseconds
+apart. Each frame on its own is pure static. The ground station
+engineer remembers that the protocol "mixes" the image with a one-
+time pad and sends the pad separately.

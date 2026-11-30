@@ -1,0 +1,45 @@
+==================================================================
+ [03] Strings Attached
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Easy
+ Points     : 100
+ Files      : firmware.bin
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+We dumped the flash of a smart door-lock. The vendor's support
+team says the device activation key is stored inside the firmware.
+Running `strings` gives a couple of things that look like flags,
+but the lock rejects all of them. The firmware was written by a
+Windows developer.
+
+TOOLS REQUIRED (all open source)
+--------------------------------
+ - strings (GNU binutils)
+     -> extract printable strings, incl. 16-bit encodings
+ - grep
+     -> filter output
+ - xxd / ImHex
+     -> optional: manual inspection
+
+HINTS
+-----
+ Hint 1 (cost: free): The obvious flags are decoys.
+ Hint 2 (cost: 10 pts): Windows software loves UTF-16 little-endian ("wide") strings.
+ Hint 3 (cost: 20 pts): strings has an encoding option: -e l
+
+STEP-BY-STEP SOLUTION
+---------------------
+1. Normal (8-bit) strings show two decoys:
+       $ strings firmware.bin | grep -i key
+       backup_key=...   test_key=...    <- both rejected (decoys)
+2. The developer used Windows -> try 16-bit little-endian strings:
+       $ strings -e l firmware.bin
+       activation_key=DFCTF{w1d3_str1ngs_h1d3_9ae0386c}
+3. Submit the activation key.
+
+FLAG
+----
+ DFCTF{w1d3_str1ngs_h1d3_9ae0386c}

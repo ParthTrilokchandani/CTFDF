@@ -1,0 +1,15 @@
+==================================================================
+ [19] Chain Reaction
+==================================================================
+ Category   : Digital Forensics
+ Difficulty : Insane
+ Points     : 500
+ Files      : evidence.img
+ Flag format: DFCTF{...}
+
+DESCRIPTION
+-----------
+An insider's USB drive. Analysts already found a network capture
+on it, but called it "useless FTP noise". Trust nothing, recover
+everything, and follow the chain all the way to the end. Every
+stage gives you what you need for the next one.
