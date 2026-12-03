@@ -1,0 +1,5 @@
+# Keep LF line endings so the bash script works on Linux
+*.sh   text eol=lf
+*.conf text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf

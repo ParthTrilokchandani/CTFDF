@@ -1,0 +1,10 @@
+# Generated output: contains flags/solutions or is rebuilt by ./ctf.sh generate
+# The leading slash matters: generator/challenges/ is source and must be committed
+/challenges/
+/private/
+/dist/
+/flags.txt
+/ALL_SOLUTIONS.txt
+/challenges.json
+__pycache__/
+*.pyc
