@@ -1,3 +1,0 @@
- Hint 1 (cost: free): Stage 1: one file on the image was deleted - recover it.
- Hint 2 (cost: 50 pts): Stage 2: FTP sends passwords in clear text. Insiders reuse passwords.
- Hint 3 (cost: 100 pts): Stage 3: "only the blue bits know" - look at bit plane 0 of the blue channel as an image.

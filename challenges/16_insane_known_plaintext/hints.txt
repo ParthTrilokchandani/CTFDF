@@ -1,3 +1,0 @@
- Hint 1 (cost: free): The archive uses legacy ZipCrypto encryption, which is cryptographically broken.
- Hint 2 (cost: 50 pts): company_logo.png is STORED (not compressed): its first 16 bytes are the standard PNG header.
- Hint 3 (cost: 100 pts): bkcrack -C secure_backup.zip -c company_logo.png -p png_header.bin   (header = 89504E470D0A1A0A0000000D49484452)

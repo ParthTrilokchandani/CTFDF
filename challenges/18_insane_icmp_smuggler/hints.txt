@@ -1,3 +1,0 @@
- Hint 1 (cost: free): Compare the payload of normal Linux pings with the ones going to 198.51.100.77.
- Hint 2 (cost: 50 pts): Use only echo REQUESTS, sort them by ICMP sequence number and remove duplicates.
- Hint 3 (cost: 100 pts): The file is a PNG XORed with a repeating 4-byte key: known plaintext 89 50 4E 47 gives the key.

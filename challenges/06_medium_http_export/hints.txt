@@ -1,3 +1,0 @@
- Hint 1 (cost: free): HTTP is clear-text: files sent over it can be exported directly from the capture.
- Hint 2 (cost: 20 pts): Wireshark: File -> Export Objects -> HTTP.
- Hint 3 (cost: 40 pts): The archive password is the same as the one the user typed into the portal login (POST).

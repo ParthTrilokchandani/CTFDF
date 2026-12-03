@@ -1,3 +1,0 @@
- Hint 1 (cost: free): Resetting a branch does not delete objects; they just become unreachable.
- Hint 2 (cost: 40 pts): git fsck --lost-found (or --unreachable --no-reflogs) lists dangling commits/blobs.
- Hint 3 (cost: 80 pts): Look at a dangling .env file - the token is Base64 encoded.

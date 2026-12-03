@@ -1,3 +1,0 @@
- Hint 1 (cost: free): A one-time pad is applied with a very simple bitwise operation.
- Hint 2 (cost: 35 pts): Combine the two frames pixel by pixel with XOR.
- Hint 3 (cost: 70 pts): Pillow: ImageChops.logical_xor needs mode "1"; use numpy np.bitwise_xor on mode "L" arrays.

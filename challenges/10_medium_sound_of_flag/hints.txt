@@ -1,3 +1,0 @@
- Hint 1 (cost: free): Don't listen to it - look at it.
- Hint 2 (cost: 30 pts): Plot frequency against time.
- Hint 3 (cost: 60 pts): Spectrogram view, frequency range ~5-9.5 kHz.

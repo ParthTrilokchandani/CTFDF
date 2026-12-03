@@ -1,3 +1,0 @@
- Hint 1 (cost: free): The obvious flags are decoys.
- Hint 2 (cost: 10 pts): Windows software loves UTF-16 little-endian ("wide") strings.
- Hint 3 (cost: 20 pts): strings has an encoding option: -e l

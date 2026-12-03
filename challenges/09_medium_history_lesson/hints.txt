@@ -1,3 +1,0 @@
- Hint 1 (cost: free): It is an SQLite database. Interesting tables: urls, keyword_search_terms, downloads.
- Hint 2 (cost: 20 pts): Part 1 is Base64 in a paste URL, part 2 is Hex in a search term.
- Hint 3 (cost: 40 pts): Part 3 is ROT13 inside a download file name.

@@ -1,3 +1,0 @@
- Hint 1 (cost: free): The deleted picture is FRAGMENTED, so "assume contiguous" recovery (icat/photorec) fails.
- Hint 2 (cost: 50 pts): FAT12 stores two File Allocation Tables. Compare sectors 1-9 with sectors 10-18.
- Hint 3 (cost: 100 pts): Take the start cluster from the deleted directory entry, then follow the chain in FAT #2.

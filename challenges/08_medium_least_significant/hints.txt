@@ -1,3 +1,0 @@
- Hint 1 (cost: free): The message is in the least significant bits of the pixels.
- Hint 2 (cost: 25 pts): Channels R, G, B - bit 0 - row by row (xy order), MSB first.
- Hint 3 (cost: 50 pts): Try: zsteg aurora.png
